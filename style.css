@@ -1,0 +1,151 @@
+/* Le Wagon brand font, served by lewagon.com (CORS-enabled). Falls back to Inter. */
+@font-face {
+  font-family: "CircularStd-Medium";
+  font-display: swap;
+  src: url("https://www.lewagon.com/assets/CircularStd/CircularStd-Medium-59739f0da2246b35bf0785b631413dd9a32af99742724a64b912db60f4213238.woff2") format("woff2");
+}
+
+:root {
+  --lw-red: #e60f05;
+  --lw-dark: #1b1717;
+  --lw-purple: #670bff;
+  --white: #ffffff;
+  --font-heading: "CircularStd-Medium", "Inter", "Helvetica", sans-serif;
+  --font-body: "Inter", "Helvetica", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--lw-dark);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.idle { cursor: none; }
+
+/* ---------- Background ---------- */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: opacity 0.6s ease;
+}
+
+.bg-video.fading { opacity: 0; }
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(27, 23, 23, 0.35) 0%, rgba(27, 23, 23, 0.85) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ---------- Center stage ---------- */
+.stage {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 5vw;
+  animation: drift 40s ease-in-out infinite; /* slow drift to avoid screen burn-in */
+}
+
+.logo {
+  width: clamp(220px, 24vw, 520px);
+  height: auto;
+  margin-bottom: clamp(32px, 5vh, 72px);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+  animation: rise 1.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.2vw, 44px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: clamp(8px, 1.5vh, 24px);
+  animation: rise 1.2s 0.15s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(64px, 11vw, 240px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  animation: rise 1.2s 0.3s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.accent-bar {
+  display: block;
+  width: clamp(80px, 8vw, 180px);
+  height: clamp(6px, 0.6vw, 12px);
+  margin-top: clamp(24px, 4vh, 56px);
+  background: var(--lw-red);
+  border-radius: 999px;
+  animation: grow 1.2s 0.5s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: clamp(20px, 3vh, 48px) clamp(24px, 3vw, 64px);
+  font-size: clamp(13px, 1vw, 22px);
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.04em;
+}
+
+.clock {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 1.4vw, 30px);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grow {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-0.6vw, -0.8vh); }
+  50%      { transform: translate(0.5vw, 0.6vh); }
+  75%      { transform: translate(0.7vw, -0.5vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage, .logo, .eyebrow, .title, .accent-bar { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .footer { flex-direction: column; align-items: center; gap: 6px; }
+}
